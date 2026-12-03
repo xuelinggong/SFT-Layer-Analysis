@@ -1,4 +1,8 @@
-# base_sft: A Layer-wise Analysis of Supervised Fine-Tuning
+# A Layer-wise Analysis of Supervised Fine-Tuning
+
+## 📖 Overview
+While Supervised Fine-Tuning (SFT) is critical for aligning Large Language Models (LLMs), it incurs the risk of catastrophic forgetting. This project investigates the layer-wise emergence of instruction-following capabilities across model scales (1B-32B) using information-theoretic, geometric, and optimization metrics. 
+Based on our findings, we propose **Mid-Block Efficient Tuning**, which selectively updates critical intermediate layers (20%-80%) and outperforms standard LoRA by up to 10.2% on GSM8K.
 
 This repository provides an end-to-end pipeline to **extract layer-wise representations** from causal LMs and to **quantify representation shifts** between a **base model** and its **aligned variants** (e.g., **SFT / DPO / RLVR / Instruct**). It also includes auxiliary analyses such as **seed robustness checks**, **metric correlation analysis**, **layer swapping**, and **gradient-flow diagnostics**.
 
@@ -27,7 +31,23 @@ The code is designed for  reproducibility: config-driven model/dataset registrat
 
 ---
 
-## Repository structure
+
+## 👨‍💻 My Contributions
+*As a co-author of this paper, my specific contributions to this codebase include:*
+- Implemented the information-theoretic and geometric metrics (e.g., Effective Rank, CKA, Cosine Similarity, Curvature).
+- Conducted the Logit Lens analysis and PCA steering experiments.
+- Designed and executed the vector patching and layer swapping experiments.
+- *(如果你还做了其他工作，比如跑模型、画图、写论文特定章节，可以在这里继续加)*
+
+## 📂 Project Structure
+The repository contains the following key scripts:
+- `00_extract_representations.py`: Extract hidden states and representations from Base/SFT models.
+- `01_compute_and_visualize_metrics.py`: Compute entropy, effective rank, CKA, and other metrics.
+- `03_vector_patching.py`: Implementation of the vector patching experiment.
+- `05-07_logit_lens_*.py`: Scripts for Logit Lens probing and analysis.
+- `08_pca_steering.py`: PCA-based representation steering experiments.
+- `12-14_*.py`: Scripts related to layer swapping and selective fine-tuning (Mid-Block Efficient Tuning).
+
 
 ```
 .
@@ -51,7 +71,7 @@ The code is designed for  reproducibility: config-driven model/dataset registrat
 
 ---
 
-## Environment
+## 🛠️ Setup & Requirements
 
 ### Python
 - Python **3.9+** (recommended: 3.10)
